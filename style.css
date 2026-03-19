@@ -1,0 +1,353 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background: #000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100vw;
+  width: 100dvw;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  font-family: 'Courier New', monospace;
+  touch-action: none;
+}
+
+#game-container {
+  position: absolute;
+  width: 800px;
+  height: 600px;
+  overflow: hidden;
+  cursor: none;
+  transform-origin: top left;
+}
+
+#game-canvas {
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  image-rendering: pixelated;
+}
+
+#hud-canvas-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 800px;
+  height: 600px;
+  pointer-events: none;
+}
+
+#hud-canvas {
+  display: block;
+  pointer-events: none;
+}
+
+/* Helmet visor vignette effect */
+#visor-overlay {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 75% 70% at 50% 50%,
+    transparent 0%,
+    transparent 55%,
+    rgba(0, 5, 20, 0.4) 75%,
+    rgba(0, 5, 20, 0.75) 90%,
+    rgba(0, 2, 10, 0.92) 100%
+  );
+  border-radius: 2px;
+  z-index: 10;
+}
+
+/* Visor glass reflection */
+#visor-reflection {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 40% 25% at 25% 15%,
+    rgba(180, 220, 255, 0.06) 0%,
+    rgba(180, 220, 255, 0.02) 50%,
+    transparent 100%
+  );
+  z-index: 11;
+}
+
+/* Minimap */
+#minimap-container {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 240px;
+  height: 240px;
+  border: 1px solid rgba(0, 200, 255, 0.4);
+  background: rgba(0, 0, 0, 0.7);
+  z-index: 20;
+  pointer-events: none;
+}
+#minimap-container.hidden { display: none; }
+#minimap-canvas { display: block; }
+
+/* ---- Overlay screens (death / win) ---- */
+#overlay-screen {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  z-index: 30;
+  pointer-events: none;
+  overflow: hidden;
+}
+#overlay-screen.hidden { display: none; }
+
+#blood-canvas {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  display: none;
+}
+#overlay-screen.win #blood-canvas { display: block; }
+
+/* Tap-to-restart: allow pointer events when overlay is visible */
+#overlay-screen:not(.hidden) {
+  pointer-events: all;
+}
+
+/* Dark tint only for death screen */
+#overlay-screen:not(.win)::before {
+  content: '';
+  position: absolute;
+  top: 0; right: 0; bottom: 0; left: 0;
+  background: rgba(0, 0, 0, 0.75);
+}
+
+#overlay-content {
+  position: absolute;
+  top: 0; right: 0; bottom: 0; left: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  pointer-events: none;
+  touch-action: manipulation;
+}
+
+#overlay-message {
+  font-size: 46px;
+  font-weight: bold;
+  color: #ff3333;
+  text-shadow: 0 0 20px #ff0000, 0 0 40px #ff0000;
+  letter-spacing: 3px;
+  margin-bottom: 16px;
+  text-align: center;
+  padding: 0 20px;
+}
+
+#overlay-screen.win #overlay-message {
+  font-size: 38px;
+  color: #ff1a1a;
+  text-shadow:
+    0 0 10px #ff0000,
+    0 0 30px #cc0000,
+    0 4px 0 #8b0000,
+    0 6px 0 #600000;
+  letter-spacing: 2px;
+  animation: bloodPulse 1.2s ease-in-out infinite alternate;
+}
+
+@keyframes bloodPulse {
+  from { text-shadow: 0 0 10px #ff0000, 0 0 30px #cc0000, 0 4px 0 #8b0000; }
+  to   { text-shadow: 0 0 20px #ff3300, 0 0 60px #ff0000, 0 4px 0 #8b0000; }
+}
+
+#overlay-sub {
+  font-size: 16px;
+  color: #aaa;
+  letter-spacing: 2px;
+  text-align: center;
+}
+
+/* Start screen */
+#start-screen {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: radial-gradient(ellipse at center, #0a0a1a 0%, #000005 100%);
+  z-index: 50;
+}
+#start-screen.hidden { display: none; }
+
+#start-screen h1 {
+  font-size: 56px;
+  color: #00ccff;
+  text-shadow: 0 0 20px #00aaff, 0 0 50px #0066ff;
+  letter-spacing: 8px;
+  margin-bottom: 10px;
+}
+
+#start-screen p {
+  font-size: 14px;
+  color: #667;
+  letter-spacing: 3px;
+  margin-bottom: 6px;
+}
+
+.controls-info {
+  margin: 16px 0 24px 0;
+  text-align: center;
+  border: 1px solid #223;
+  padding: 10px 18px;
+  background: rgba(0, 50, 100, 0.15);
+}
+.controls-info p { color: #556; font-size: 12px; letter-spacing: 1px; margin-bottom: 4px; }
+
+#start-btn {
+  padding: 14px 40px;
+  font-family: 'Courier New', monospace;
+  font-size: 18px;
+  font-weight: bold;
+  letter-spacing: 4px;
+  color: #00ccff;
+  background: transparent;
+  border: 2px solid #00ccff;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-shadow: 0 0 10px #00aaff;
+  box-shadow: 0 0 10px rgba(0,170,255,0.2), inset 0 0 10px rgba(0,170,255,0.05);
+  touch-action: manipulation;
+  -webkit-appearance: none;
+}
+#start-btn:hover, #start-btn:active {
+  background: rgba(0,200,255,0.1);
+  box-shadow: 0 0 20px rgba(0,170,255,0.5), inset 0 0 20px rgba(0,170,255,0.1);
+}
+
+/* ================================================================
+   MOBILE CONTROLS — hidden on desktop (pointer: fine)
+   ================================================================ */
+#mobile-controls {
+  display: none;
+  position: fixed;
+  top: env(safe-area-inset-top, 0px);
+  right: env(safe-area-inset-right, 0px);
+  bottom: env(safe-area-inset-bottom, 0px);
+  left: env(safe-area-inset-left, 0px);
+  pointer-events: none;
+  z-index: 100;
+}
+
+/* Show only on touch devices */
+@media (pointer: coarse) {
+  #mobile-controls { display: block; }
+  body { cursor: default; }
+  #game-container { cursor: default; }
+}
+
+/* Disable all touch zones until game is active */
+#mobile-controls:not(.active) * { pointer-events: none !important; }
+
+/* D-pad container */
+#dpad {
+  position: absolute;
+  pointer-events: none;
+  left: 0;
+  bottom: 0;
+}
+
+/* Right half: look / camera zone */
+#look-zone {
+  position: absolute;
+  right: 0; top: 0;
+  width: 55%;
+  height: 100%;
+  pointer-events: all;
+}
+
+/* D-pad buttons */
+.dpad-btn {
+  position: absolute;
+  width: 60px;
+  height: 60px;
+  font-size: 20px;
+  border-radius: 10px;
+  background: rgba(0,0,0,0.55);
+  border: 2px solid rgba(255,255,255,0.28);
+  color: rgba(255,255,255,0.85);
+  pointer-events: all;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+  -webkit-appearance: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.dpad-btn:active { background: rgba(255,255,255,0.18); }
+#dpad-up    { bottom: 148px; left: 62px; }
+#dpad-down  { bottom: 20px;  left: 62px; }
+#dpad-left  { bottom: 84px;  left: 0px;  }
+#dpad-right { bottom: 84px;  left: 124px; }
+
+/* Action buttons */
+.mobile-btn {
+  position: absolute;
+  font-family: 'Courier New', monospace;
+  font-weight: bold;
+  letter-spacing: 1px;
+  border-radius: 50%;
+  background: rgba(0,0,0,0.5);
+  border: 2px solid rgba(255,255,255,0.3);
+  color: rgba(255,255,255,0.85);
+  pointer-events: all;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: pointer;
+  transition: background 0.1s;
+  touch-action: manipulation;
+  -webkit-appearance: none;
+}
+.mobile-btn:active { background: rgba(255,255,255,0.2); }
+
+#fire-btn {
+  width: 90px; height: 90px;
+  font-size: 14px;
+  bottom: 30px; right: 30px;
+  background: rgba(180,0,0,0.45);
+  border-color: rgba(255,60,60,0.7);
+  color: #ff8888;
+}
+#fire-btn:active { background: rgba(220,0,0,0.7); }
+
+#interact-btn {
+  width: 58px; height: 58px;
+  font-size: 15px;
+  bottom: 110px; right: 130px;
+  border-color: rgba(0,200,255,0.5);
+  color: #00ccff;
+}
+
+#wpn-btn {
+  width: 58px; height: 58px;
+  font-size: 11px;
+  bottom: 30px; right: 135px;
+}
+
+#minimap-btn {
+  width: 52px; height: 52px;
+  font-size: 10px;
+  top: 20px; right: 20px;
+}

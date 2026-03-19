@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Space FPS</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="game-container">
+    <canvas id="game-canvas" width="800" height="600"></canvas>
+    <div id="visor-overlay"></div>
+    <div id="visor-reflection"></div>
+    <div id="hud-canvas-container">
+      <canvas id="hud-canvas" width="800" height="600"></canvas>
+    </div>
+    <div id="minimap-container" class="hidden">
+      <canvas id="minimap-canvas" width="240" height="240"></canvas>
+    </div>
+    <div id="overlay-screen" class="hidden">
+      <canvas id="blood-canvas" width="800" height="600"></canvas>
+      <div id="overlay-content">
+        <div id="overlay-message"></div>
+        <div id="overlay-sub"></div>
+      </div>
+    </div>
+    <div id="start-screen">
+      <h1>SPACE FPS</h1>
+      <p>Survive the alien onslaught</p>
+      <div class="controls-info">
+        <p>WASD — Move &nbsp;|&nbsp; Mouse — Look &nbsp;|&nbsp; LMB — Fire</p>
+        <p>1/2 or Scroll — Switch Weapon &nbsp;|&nbsp; Tab — Minimap &nbsp;|&nbsp; E — Open Door</p>
+      </div>
+      <button id="start-btn">CLICK TO START</button>
+    </div>
+  </div>
+
+  <!-- Mobile controls — live outside game-container, fixed to viewport -->
+  <div id="mobile-controls">
+    <div id="dpad">
+      <button id="dpad-up"    class="dpad-btn">▲</button>
+      <button id="dpad-left"  class="dpad-btn">◀</button>
+      <button id="dpad-down"  class="dpad-btn">▼</button>
+      <button id="dpad-right" class="dpad-btn">▶</button>
+    </div>
+    <div id="look-zone"></div>
+    <button id="fire-btn"     class="mobile-btn">FIRE</button>
+    <button id="interact-btn" class="mobile-btn">E</button>
+    <button id="wpn-btn"      class="mobile-btn">WPN</button>
+    <button id="minimap-btn"  class="mobile-btn">MAP</button>
+  </div>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>
