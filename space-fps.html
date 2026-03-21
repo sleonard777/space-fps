@@ -25,7 +25,7 @@ body { background:#000; display:flex; justify-content:center; align-items:center
 #overlay-screen.win #blood-canvas { display:block; }
 #overlay-screen:not(.win)::before { content:''; position:absolute; top:0; right:0; bottom:0; left:0; background:rgba(0,0,0,0.75); }
 #overlay-content { position:absolute; top:0; right:0; bottom:0; left:0; display:flex; flex-direction:column; justify-content:center; align-items:center; pointer-events:none; touch-action:manipulation; }
-#overlay-message { font-size:72px; font-weight:bold; color:#e8e0d0; text-shadow:0 0 12px rgba(255,240,200,0.6),2px 2px 0 #555,4px 4px 0 #333; letter-spacing:10px; margin-bottom:16px; text-align:center; padding:0 20px; }
+#overlay-message { font-size:72px; font-weight:bold; color:#ff2222; text-shadow:0 0 20px #ff0000,0 0 40px #cc0000,2px 2px 0 #7a0000,4px 4px 0 #4a0000; letter-spacing:10px; margin-bottom:16px; text-align:center; padding:0 20px; }
 #overlay-screen.win #overlay-message { font-size:38px; color:#ff1a1a; text-shadow:0 0 10px #ff0000,0 0 30px #cc0000,0 4px 0 #8b0000,0 6px 0 #600000; letter-spacing:2px; animation:bloodPulse 1.2s ease-in-out infinite alternate; }
 @keyframes bloodPulse { from{text-shadow:0 0 10px #ff0000,0 0 30px #cc0000,0 4px 0 #8b0000;} to{text-shadow:0 0 20px #ff3300,0 0 60px #ff0000,0 4px 0 #8b0000;} }
 #overlay-sub { font-size:16px; color:#aaa; letter-spacing:2px; text-align:center; }

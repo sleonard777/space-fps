@@ -144,8 +144,8 @@ body {
 #overlay-message {
   font-size: 72px;
   font-weight: bold;
-  color: #e8e0d0;
-  text-shadow: 0 0 12px rgba(255,240,200,0.6), 2px 2px 0 #555, 4px 4px 0 #333;
+  color: #ff2222;
+  text-shadow: 0 0 20px #ff0000, 0 0 40px #cc0000, 2px 2px 0 #7a0000, 4px 4px 0 #4a0000;
   letter-spacing: 10px;
   margin-bottom: 16px;
   text-align: center;
