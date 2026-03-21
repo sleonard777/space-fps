@@ -399,7 +399,7 @@ function update(dt) {
     gameState = 'dead';
     overlayScreen.classList.remove('hidden');
     overlayScreen.classList.remove('win');
-    overlayMsg.textContent = 'YOU DIED';
+    overlayMsg.textContent = 'WASTED';
     overlaySub.textContent = 'Tap screen or press ENTER to try again';
     return;
   }
